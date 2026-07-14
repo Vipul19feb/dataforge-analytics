@@ -1,0 +1,36 @@
+# Metric: Revenue
+# Provides a standardized definition of revenue across the organization
+
+name: revenue
+description: "Total revenue from completed orders (excluding cancelled and returned)"
+type: measure
+entity: order
+
+calculation: |
+  SUM(
+    CASE WHEN status IN ('DELIVERED', 'SHIPPED', 'CONFIRMED')
+    THEN total_amount ELSE 0 END
+  )
+
+dimensions:
+  - order_date
+  - customer_segment
+  - product_category
+  - payment_method
+
+filters:
+  - name: completed_only
+    expression: "status NOT IN ('CANCELLED', 'RETURNED')"
+
+time_grains:
+  - daily
+  - weekly
+  - monthly
+  - quarterly
+  - yearly
+
+owner: finance-team
+tags:
+  - finance
+  - kpi
+  - executive-dashboard
